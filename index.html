@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Parking Management Platform</title>
+
+<style>
+:root {
+    --navy: #102b47;
+    --blue: #1674ed;
+    --green: #20a45a;
+    --orange: #f39a22;
+    --red: #ef4444;
+    --bg: #f3f7fc;
+    --ink: #183653;
+    --muted: #6b7f95;
+    --line: #dce7f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.topbar {
+    background: linear-gradient(110deg, #10263e, #214667);
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border: 3px solid white;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-size: 23px;
+    margin: 0 0 4px;
+}
+
+.brand p {
+    margin: 0;
+    color: #dbe8f5;
+}
+
+.guest {
+    font-size: 14px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: calc(100vh - 130px);
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #173653, #10283f);
+    color: white;
+    padding: 20px 0;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-left: 4px solid transparent;
+    padding: 17px 22px;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+}
+
+.nav:hover,
+.nav.active {
+    background: #176bd0;
+    border-left-color: #8ec5ff;
+}
+
+.side-note {
+    margin: 100px 20px 10px;
+    color: #d3e3f3;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.main {
+    padding: 25px;
+    min-width: 0;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+}
+
+.hero {
+    min-height: 210px;
+    border-radius: 13px;
+    padding: 30px;
+    color: white;
+    background: linear-gradient(110deg, #082943, #205879);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.hero h2 {
+    font-size: clamp(27px, 3vw, 39px);
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.hero .tagline {
+    color: #b8d2e8;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.hero-mark {
+    font-size: 62px;
+    border: 3px solid white;
+    border-radius: 12px;
+    padding: 0 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.stat.green {
+    background: #effaf4;
+}
+
+.stat.orange {
+    background: #fff8ef;
+}
+
+.stat.blue {
+    background: #eff6ff;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    background: var(--green);
+}
+
+.orange .stat-icon {
+    background: var(--orange);
+}
+
+.blue .stat-icon {
+    background: var(--blue);
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.stat-number {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.green .stat-number {
+    color: var(--green);
+}
+
+.orange .stat-number {
+    color: #e67d12;
+}
+
+.stat-number small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.parking {
+    background: #344b5b;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #d1deea;
+}
+
+.parking-top {
+    height: 12px;
+    background: linear-gradient(90deg, #45864c, #a4c57e, #397c44);
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+.parking-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.slot {
+    min-width: 0;
+    height: 88px;
+    border: 2px solid var(--green);
+    border-radius: 5px;
+    background: #1c7546;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 1px;
+}
+
+.slot:hover {
+    filter: brightness(1.2);
+}
+
+.slot.reserved {
+    border-color: #ff4545;
+    background: #842d31;
+}
+
+.car {
+    font-size: 23px;
+    min-height: 28px;
+}
+
+.slot-state {
+    height: 18px;
+    width: 65%;
+    max-width: 35px;
+    background: #29b45b55;
+    border-radius: 4px;
+}
+
+.reserved .slot-state {
+    background: #ff777755;
+}
+
+.space-no {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.drive-lane {
+    height: 42px;
+    border-top: 2px dashed #d8e0e4;
+    border-bottom: 2px dashed #d8e0e4;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: white;
+    font-size: 13px;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    height: 16px;
+    width: 16px;
+    display: inline-block;
+    border-radius: 4px;
+    background: var(--green);
+}
+
+.dot.red {
+    background: var(--red);
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.action {
+    width: 100%;
+    border: 0;
+    border-radius: 9px;
+    padding: 17px 13px;
+    color: white;
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.action:last-child {
+    margin-bottom: 0;
+}
+
+.action.blue {
+    background: linear-gradient(100deg, #1674ed, #2478e8);
+}
+
+.action.orange {
+    background: linear-gradient(100deg, #f39a22, #ffad36);
+}
+
+.action.green {
+    background: linear-gradient(100deg, #1ca45a, #22a65c);
+}
+
+.action:hover {
+    filter: brightness(1.08);
+}
+
+.status-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ring {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) 0 40%, #d7e3ed 40% 100%);
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.ring::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: white;
+}
+
+.ring-label {
+    z-index: 1;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.ring-label small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.key {
+    flex: 1;
+    display: grid;
+    gap: 13px;
+    font-size: 12px;
+}
+
+.key-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.key-row b {
+    margin-left: auto;
+}
+
+.key-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.key-dot.red {
+    background: var(--red);
+}
+
+.key-dot.grey {
+    background: #9fb3c6;
+}
+
+.secure {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.shield {
+    background: #e7f2ff;
+    color: var(--blue);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.secure h3 {
+    margin-bottom: 8px;
+}
+
+.secure p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.footer {
+    background: linear-gradient(100deg, #10263e, #214667);
+    color: white;
+    text-align: center;
+    padding: 17px;
+    font-size: 12px;
+}
+
+/* Popup window */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #081a2bc0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-backdrop.show {
+    display: flex;
+}
+
+.modal {
+    width: min(480px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.modal-head h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.close {
+    border: 0;
+    background: #edf3f8;
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 21px;
+}
+
+.field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    border: 1px solid #cad8e5;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+}
+
+.submit {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+
+.notice {
+    padding: 12px;
+    border-radius: 8px;
+    background: #eaf8ef;
+    color: #187640;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.slot-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.slot-list button {
+    border: 1px solid #b7e1c7;
+    background: #edfaf2;
+    color: #187640;
+    border-radius: 8px;
+    padding: 12px 5px;
+    font-weight: bold;
+}
+
+.slot-list button:disabled {
+    border-color: #ffc7c7;
+    background: #fff0f0;
+    color: #d52f2f;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .right {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .topbar {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .brand p {
+        font-size: 12px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: flex;
+        overflow-x: auto;
+        padding: 0;
+    }
+
+    .nav {
+        white-space: nowrap;
+        width: auto;
+        padding: 14px;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+    }
+
+    .side-note {
+        display: none;
+    }
+
+    .main {
+        padding: 13px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero-mark {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .parking {
+        padding: 10px;
+    }
+
+    .parking-grid {
+        gap: 3px;
+    }
+
+    .slot {
+        height: 65px;
+    }
+
+    .car {
+        font-size: 16px;
+    }
+
+    .space-no {
+        font-size: 10px;
+    }
+
+    .right {
+        grid-template-columns: 1fr;
+    }
+
+    .status-content {
+        justify-content: space-around;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h1>Smart Parking</h1>
+            <p>Management Platform</p>
+        </div>
+    </div>
+    <div class="guest">● &nbsp; Guest User &nbsp;⌄</div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <button class="nav active" data-view="home">⌂ &nbsp; Home</button>
+        <button class="nav" data-view="availability">🚘 &nbsp; Availability</button>
+        <button class="nav" data-view="reserved">▦ &nbsp; Reserved Spaces</button>
+        <button class="nav" data-view="exit">⇥ &nbsp; Exit</button>
+
+        <div class="side-note">
+            ♧<br>
+            <strong>Smarter Parking</strong><br>
+            for a Better Tomorrow
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="columns">
+
+            <section class="left">
+
+                <div class="hero">
+                    <div>
+                        <h2>Smart Parking<br>Management Platform</h2>
+                        <p class="tagline">Find · Reserve · Park · Exit</p>
+                        <small>Efficient parking. Better city.</small>
+                    </div>
+                    <div class="hero-mark">P</div>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat green">
+                        <div class="stat-icon">🚘</div>
+                        <div>
+                            <div class="stat-label">Available Spaces</div>
+                            <div class="stat-number">
+                                <span id="availableCount">18</span>
+                                <small>/ 30</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat orange">
+                        <div class="stat-icon">▦</div>
+                        <div>
+                            <div class="stat-label">Reserved Spaces</div>
+                            <div class="stat-number">
+                                <span id="reservedCount">12</span>
+                                <small>/ 30</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat blue">
+                        <div class="stat-icon">⇥</div>
+                        <div>
+                            <div class="stat-label">Vehicle Exit</div>
+                            <div style="font-size:13px">Quick &amp; Easy</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="parking">
+                    <div class="parking-top"></div>
+
+                    <div class="parking-grid" id="topSlots"></div>
+
+                    <div class="drive-lane">
+                        <span>⟵</span>
+                        <span>DRIVE LANE</span>
+                        <span>⟶</span>
+                    </div>
+
+                    <div class="parking-grid" id="bottomSlots"></div>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot"></i> Available Space</span>
+                    <span><i class="dot red"></i> Reserved Space</span>
+                    <span>🚘 Vehicle</span>
+                </div>
+
+            </section>
+
+            <aside class="right">
+
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+
+                    <button class="action blue" data-open="availability">
+                        <span>🚘</span>
+                        <span>Check Availability</span>
+                        <span>➜</span>
+                    </button>
+
+                    <button class="action orange" data-open="reserved">
+                        <span>▦</span>
+                        <span>View Reserved Spaces</span>
+                        <span>➜</span>
+                    </button>
+
+                    <button class="action green" data-open="exit">
+                        <span>⇥</span>
+                        <span>Go to Exit</span>
+                        <span>➜</span>
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <h3>Parking Status</h3>
+
+                    <div class="status-content">
+                        <div class="ring" id="statusRing">
+                            <div class="ring-label">
+                                <span id="occupiedPercent">40%</span>
+                                <small>Occupied</small>
+                            </div>
+                        </div>
+
+                        <div class="key">
+                            <div class="key-row">
+                                <i class="key-dot"></i>
+                                Available
+                                <b id="availableKey">18</b>
+                            </div>
+
+                            <div class="key-row">
+                                <i class="key-dot red"></i>
+                                Reserved
+                                <b id="reservedKey">12</b>
+                            </div>
+
+                            <div class="key-row">
+                                <i class="key-dot grey"></i>
+                                Total Spaces
+                                <b>30</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel secure">
+                    <div class="shield">✓</div>
+                    <div>
+                        <h3>Safe &amp; Secure</h3>
+                        <p>Your vehicle is in safe hands with our smart system.</p>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+</div>
+
+<footer class="footer">
+    Smart Parking Management Platform |
+    © 2026 All Rights Reserved
+</footer>
+
+<!-- Popup window -->
+
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+
+        <div class="modal-head">
+            <h2 id="modalTitle">Parking</h2>
+            <button class="close" id="closeModal">×</button>
+        </div>
+
+        <div id="modalContent"></div>
+
+    </div>
+</div>
+
+<script>
+const TOTAL = 30;
+
+// Demo data: reserved parking space numbers
+const reserved = new Set([
+    2, 5, 8, 12, 14, 16,
+    19, 22, 25, 27, 29, 30
+]);
+
+const vehicleSpaces = new Set([2, 5, 8, 12, 16, 19]);
+
+const topSlots = document.getElementById("topSlots");
+const bottomSlots = document.getElementById("bottomSlots");
+
+function drawSlots() {
+    topSlots.innerHTML = "";
+    bottomSlots.innerHTML = "";
+
+    for (let i = 1; i <= TOTAL; i++) {
+        const isReserved = reserved.has(i);
+        const hasCar = vehicleSpaces.has(i);
+
+        const button = document.createElement("button");
+
+        button.className = "slot" + (isReserved ? " reserved" : "");
+
+        button.setAttribute(
+            "aria-label",
+            `Parking space ${i}, ${isReserved ? "reserved" : "available"}`
+        );
+
+        button.innerHTML = `
+            <span class="car">${hasCar ? "🚘" : ""}</span>
+            <span class="slot-state"></span>
+            <span class="space-no">${i}</span>
+        `;
+
+        button.title = `Space ${i} - ${isReserved ? "Reserved" : "Available"}`;
+
+        button.addEventListener("click", () => {
+            if (isReserved) {
+                openModal("reserved");
+            } else {
+                openModal("availability", i);
+            }
+        });
+
+        if (i <= 15) {
+            topSlots.appendChild(button);
+        } else {
+            bottomSlots.appendChild(button);
+        }
+    }
+
+    updateCounts();
+}
+
+function updateCounts() {
+    const available = TOTAL - reserved.size;
+    const countReserved = reserved.size;
+    const occupied = Math.round(countReserved / TOTAL * 100);
+
+    document.getElementById("availableCount").textContent = available;
+    document.getElementById("reservedCount").textContent = countReserved;
+
+    document.getElementById("availableKey").textContent = available;
+    document.getElementById("reservedKey").textContent = countReserved;
+
+    document.getElementById("occupiedPercent").textContent = occupied + "%";
+
+    const availablePercent = available / TOTAL * 100;
+
+    document.getElementById("statusRing").style.background =
+        `conic-gradient(var(--green) 0 ${availablePercent}%, #d7e3ed ${availablePercent}% 100%)`;
+}
+
+const backdrop = document.getElementById("modalBackdrop");
+const content = document.getElementById("modalContent");
+const title = document.getElementById("modalTitle");
+
+function openModal(which, selectedSpace = null) {
+    backdrop.classList.add("show");
+
+    if (which === "availability") {
+        title.textContent = "Check Availability";
+
+        content.innerHTML = `
+            <p style="color:#6b7f95;font-size:14px">
+                Select an available green parking space to reserve it.
+            </p>
+            <div class="slot-list" id="slotPicker"></div>
+            <div id="reservationMessage"></div>
+        `;
+
+        const picker = document.getElementById("slotPicker");
+
+        for (let i = 1; i <= TOTAL; i++) {
+            const button = document.createElement("button");
+
+            button.textContent = i;
+            button.disabled = reserved.has(i);
+
+            if (i === selectedSpace && !reserved.has(i)) {
+                button.style.borderColor = "#1674ed";
+                button.style.borderWidth = "2px";
+            }
+
+            button.addEventListener("click", () => reserveSpace(i));
+
+            picker.appendChild(button);
+        }
+
+    } else if (which === "reserved") {
+        title.textContent = "Reserved Spaces";
+
+        const ids = [...reserved].sort((a, b) => a - b);
+
+        content.innerHTML = `
+            <p style="color:#6b7f95;font-size:14px">
+                ${ids.length} of ${TOTAL} spaces are currently reserved.
+            </p>
+            <div class="slot-list">
+                ${ids.map(i => `<button disabled>Space ${i}</button>`).join("")}
+            </div>
+        `;
+
+    } else if (which === "exit") {
+        title.textContent = "Vehicle Exit";
+
+        content.innerHTML = `
+            <div id="exitNotice"></div>
+
+            <p style="color:#6b7f95;font-size:14px">
+                Enter the reserved parking space number to release it.
+            </p>
+
+            <form id="exitForm">
+
+                <div class="field">
+                    <label for="exitSpace">Parking Space Number</label>
+
+                    <select id="exitSpace" required>
+                        <option value="">Select a reserved space</option>
+
+                        ${[...reserved].sort((a,b) => a-b).map(i =>
+                            `<option value="${i}">Space ${i}</option>`
+                        ).join("")}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="vehicleId">Vehicle Number (optional)</label>
+                    <input id="vehicleId" placeholder="e.g. PB 10 AB 1234">
+                </div>
+
+                <button class="submit" type="submit">
+                    Confirm Exit
+                </button>
+
+            </form>
+        `;
+
+        document.getElementById("exitForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const id = Number(document.getElementById("exitSpace").value);
+
+            if (!id || !reserved.has(id)) {
+                return;
+            }
+
+            reserved.delete(id);
+            vehicleSpaces.delete(id);
+
+            drawSlots();
+
+            openModal("exit");
+
+            const notice = document.getElementById("exitNotice");
+
+            notice.className = "notice";
+            notice.textContent =
+                `Space ${id} has been released successfully.`;
+
+            document.getElementById("exitSpace").innerHTML = `
+                <option value="">Select a reserved space</option>
+                ${[...reserved].sort((a,b) => a-b).map(i =>
+                    `<option value="${i}">Space ${i}</option>`
+                ).join("")}
+            `;
+        });
+    }
+}
+
+function reserveSpace(id) {
+    if (reserved.has(id)) {
+        return;
+    }
+
+    reserved.add(id);
+
+    drawSlots();
+
+    openModal("availability");
+
+    const message = document.getElementById("reservationMessage");
+
+    message.className = "notice";
+    message.textContent =
+        `Space ${id} reserved successfully!`;
+}
+
+// Quick action buttons
+document.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+        openModal(button.dataset.open);
+    });
+});
+
+// Sidebar navigation
+document.querySelectorAll(".nav").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".nav").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const view = button.dataset.view;
+
+        if (view === "home") {
+            backdrop.classList.remove("show");
+        } else {
+            openModal(view);
+        }
+    });
+});
+
+// Close popup
+document.getElementById("closeModal").addEventListener("click", () => {
+    backdrop.classList.remove("show");
+});
+
+backdrop.addEventListener("click", event => {
+    if (event.target === backdrop) {
+        backdrop.classList.remove("show");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        backdrop.classList.remove("show");
+    }
+});
+
+// Initialize the website
+drawSlots();
+</script>
+</body>
+</html>
